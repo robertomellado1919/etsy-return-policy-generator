@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Free Etsy Return Policy Generator</title>
+<meta name="description" content="Free Etsy Return Policy Generator: build a ready-to-paste Returns &amp; Exchanges policy for handmade, print-on-demand or digital items. Runs in your browser; nothing is uploaded." />
+<link rel="canonical" href="https://robertomellado1919.github.io/etsy-return-policy-generator/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Free Etsy Return Policy Generator" />
+<meta property="og:description" content="Build a ready-to-paste Etsy returns and exchanges policy for handmade, print-on-demand or digital items. Free, runs in your browser." />
+<meta property="og:url" content="https://robertomellado1919.github.io/etsy-return-policy-generator/" />
+<style>
+  :root { --fondo:#f7f2ea; --panel:#fbf8f3; --tinta:#2f2e2b; --suave:#6b6a64; --linea:#e2d9ca; --ok:#4f7a54; --aviso:#b07a1e; --error:#a8433a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 16px/1.55 "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 36px 20px 60px; }
+  h1 { font: 34px/1.2 Georgia, serif; margin: 0 0 6px; }
+  .bajada { color: var(--suave); margin: 0 0 26px; }
+  .enlace { background: none; border: none; padding: 0; font: inherit; color: var(--error); text-decoration: underline; cursor: pointer; }
+  fieldset { border: 1px solid var(--linea); background: var(--panel); padding: 14px 18px 18px; margin: 0 0 18px; }
+  legend { font-weight: 600; padding: 0 6px; }
+  .check { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; font-size: 15px; cursor: pointer; }
+  .check input { width: 18px; height: 18px; margin-top: 3px; flex-shrink: 0; }
+  .ayuda { display: block; font-weight: normal; color: var(--suave); font-size: 13px; }
+  label.campo { display: block; font-weight: 600; margin: 18px 0 6px; }
+  select { width: 100%; padding: 11px 12px; font: inherit; border: 1px solid var(--linea); background: #fff; color: var(--tinta); }
+  .resultado { margin-top: 30px; padding: 20px 22px; background: var(--panel); border: 1px solid var(--linea); }
+  .resultado h2 { font: 22px Georgia, serif; margin: 0 0 12px; }
+  textarea#salida { width: 100%; min-height: 240px; padding: 14px; font: 14px/1.6 Menlo, Consolas, monospace; border: 1px solid var(--linea); background: #fff; color: var(--tinta); resize: vertical; }
+  .acciones { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .boton { padding: 9px 16px; font: inherit; font-size: 14px; border: 1px solid var(--tinta); background: var(--tinta); color: #fff; cursor: pointer; }
+  .boton:disabled { opacity: 0.45; cursor: default; }
+  .disclaimer { font-size: 13px; color: var(--suave); margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--linea); }
+  footer { margin-top: 40px; font-size: 13px; color: var(--suave); }
+  .caja { margin-top: 40px; background: var(--panel); border: 1px solid var(--linea); padding: 20px 22px; }
+  .caja h2 { font: 24px/1.2 Georgia, serif; margin: 0 0 10px; }
+  .caja p { margin: 0 0 10px; }
+  .boton-toolkit { display: inline-block; margin-top: 10px; padding: 13px 22px; background: var(--ok); color: #fff; font-weight: 700; text-decoration: none; border-radius: 4px; }
+  .boton-toolkit:hover, .boton-toolkit:focus { background: #3f6244; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Etsy Return &amp; Refund Policy Generator</h1>
+  <p class="bajada">Pick how you sell and where you ship, and get a Returns &amp; Exchanges policy ready to paste into your Etsy Shop Policies. Everything runs in your browser; nothing is sent anywhere. <button type="button" id="ejemplo" class="enlace">Try an example</button></p>
+
+  <fieldset>
+    <legend>What do you sell?</legend>
+    <label class="check"><input type="checkbox" id="tipoHandmade" /><span>Handmade, ready to ship<span class="ayuda">You keep stock on hand; buyers can return an unused item.</span></span></label>
+    <label class="check"><input type="checkbox" id="tipoPod" /><span>Made to order / print-on-demand<span class="ayuda">POD — each order is produced after purchase, nothing is pre-made.</span></span></label>
+    <label class="check"><input type="checkbox" id="tipoDigital" /><span>Digital download<span class="ayuda">A file the buyer downloads; there's no physical item.</span></span></label>
+  </fieldset>
+
+  <label class="campo" for="pais">Ships to <span class="ayuda">Changes the customs/import note on handmade and made-to-order items.</span></label>
+  <select id="pais">
+    <option>United States</option>
+    <option>Canada</option>
+    <option>United Kingdom</option>
+    <option>European Union</option>
+    <option>Australia</option>
+    <option>Other / International</option>
+  </select>
+
+  <section class="resultado" aria-live="polite">
+    <h2 id="veredicto">Select at least one listing type to start</h2>
+    <textarea id="salida" readonly rows="12" placeholder="Your policy will appear here."></textarea>
+    <div class="acciones">
+      <button type="button" class="boton" id="copiar" disabled>Copy to clipboard</button>
+    </div>
+    <p class="disclaimer">This is a general template, not legal advice. Review against your local consumer protection laws.</p>
+  </section>
+
+    <section class="caja">
+    <h2>What goes into the policy</h2>
+    <p>Pick what you sell and where you ship, and the generator writes one clear block for each type of listing, ready to paste into your Etsy Shop Policies.</p>
+    <p>Handmade items get a 14-day return window; made-to-order and print-on-demand items are covered for damage and production errors; digital downloads are covered if the file is missing or won't open.</p>
+    <p>Shipping outside the United States adds a customs and import duties note, so buyers know those fees are theirs.</p>
+    <p>It is a general template, not legal advice: check it against the consumer rules where you sell before you publish.</p>
+  </section>
+
+  <section class="caja">
+    <h2>Need the rest of your Etsy toolkit?</h2>
+    <p>Ten browser tools for Etsy sellers: profit calculator, listing checker, coupon calculator, tag gap analyzer and more. One payment, no subscription.</p>
+    <a class="boton-toolkit" href="https://tooler.gumroad.com/l/etsy-seller-toolkit">Get the Etsy Seller Toolkit — 10 tools, $9</a>
+  </section>
+
+  <footer>Made by Tooler. Last reviewed: Oct 2026. Paste the result into Etsy under Shop Manager → Settings → Policies → Returns &amp; exchanges. Return and refund rules vary by country and by state or province; check yours before you publish, and update this policy if Etsy changes its own rules.</footer>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+
+  // === LOGICA PURA START ===
+  const DISCLAIMER = "This is a general template, not legal advice. Review against your local consumer protection laws.";
+
+  function notaInternacional(pais) {
+    return pais && pais !== "United States"
+      ? " International orders: any customs fees or import duties charged on delivery are the buyer's responsibility and are not refunded by me; return shipping can also take longer to arrive."
+      : "";
+  }
+
+  function bloqueHandmade(pais) {
+    return "RETURNS & EXCHANGES — Handmade, ready-to-ship items\n" +
+      "I accept returns and exchanges within 14 days of delivery. Contact me within 14 days of delivery to request one, and ship the item back within 14 days after I approve the request. If you're returning it because you changed your mind, you're responsible for the return shipping cost, and I'll refund the item price once it arrives back in its original, unused condition. If it arrived damaged, defective, or not as described, I cover the return shipping and send a replacement or a full refund, whichever you prefer." +
+      notaInternacional(pais);
+  }
+
+  function bloquePod(pais) {
+    return "RETURNS & EXCHANGES — Made-to-order / print-on-demand items\n" +
+      "Each item is made especially for you after you order, so I can't accept returns or exchanges for a change of mind, a size or color picked at checkout, or buyer's remorse. If your item arrives damaged, defective, or with a printing or production error, contact me within 30 days of delivery with a photo of the problem, and I'll send a free replacement or a full refund — no return shipping needed, and the cost is on me." +
+      notaInternacional(pais);
+  }
+
+  function bloqueDigital() {
+    return "RETURNS & EXCHANGES — Digital downloads\n" +
+      "Digital files are delivered instantly, so I can't offer a refund once the item has been downloaded or accessed. If your file is missing, won't open, or doesn't match the listing description, contact me within 7 days of purchase and I'll fix the file or issue a full refund.";
+  }
+
+  function buildPolicy(tipos, pais) {
+    const bloques = [];
+    if (tipos && tipos.handmade) bloques.push(bloqueHandmade(pais));
+    if (tipos && tipos.pod) bloques.push(bloquePod(pais));
+    if (tipos && tipos.digital) bloques.push(bloqueDigital());
+    if (!bloques.length) return "";
+    return bloques.join("\n\n") + "\n\n" + DISCLAIMER;
+  }
+  // === LOGICA PURA END ===
+
+  function actualizar() {
+    const tipos = { handmade: $("tipoHandmade").checked, pod: $("tipoPod").checked, digital: $("tipoDigital").checked };
+    const pais = $("pais").value;
+    const texto = buildPolicy(tipos, pais);
+    const salida = $("salida");
+    const boton = $("copiar");
+
+    if (!texto) {
+      $("veredicto").textContent = "Select at least one listing type to start";
+      salida.value = "";
+      boton.disabled = true;
+      return;
+    }
+    const n = Object.values(tipos).filter(Boolean).length;
+    $("veredicto").textContent = `Ready to paste (${n} ${n === 1 ? "block" : "blocks"})`;
+    salida.value = texto;
+    boton.disabled = false;
+  }
+
+  async function copiar() {
+    const texto = $("salida").value;
+    if (!texto) return;
+    const boton = $("copiar");
+    const antes = boton.textContent;
+    try {
+      await navigator.clipboard.writeText(texto);
+    } catch {
+      const area = document.createElement("textarea");
+      area.value = texto;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.focus();
+      area.select();
+      try { document.execCommand("copy"); } catch {}
+      document.body.removeChild(area);
+    }
+    boton.textContent = "Copied";
+    setTimeout(() => (boton.textContent = antes), 1200);
+  }
+
+  ["tipoHandmade", "tipoPod", "tipoDigital", "pais"].forEach((id) => $(id).addEventListener("change", actualizar));
+  $("copiar").addEventListener("click", copiar);
+  $("ejemplo").addEventListener("click", () => {
+    $("tipoHandmade").checked = true;
+    $("tipoPod").checked = true;
+    $("tipoDigital").checked = true;
+    $("pais").value = "Other / International";
+    actualizar();
+  });
+
+  $("ejemplo").click();
+  // actualizar();
+</script>
+</body>
+</html>

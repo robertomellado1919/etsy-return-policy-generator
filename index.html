@@ -38,7 +38,77 @@
   .caja p { margin: 0 0 10px; }
   .boton-toolkit { display: inline-block; margin-top: 10px; padding: 13px 22px; background: var(--ok); color: #fff; font-weight: 700; text-decoration: none; border-radius: 4px; }
   .boton-toolkit:hover, .boton-toolkit:focus { background: #3f6244; }
+  .faq details { border-top: 1px solid var(--linea); padding: 10px 0; }
+  .faq details:last-of-type { border-bottom: 1px solid var(--linea); }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq details p { margin: 8px 0 0; }
+  .otras ul { margin: 0; padding-left: 20px; }
+  .otras li { margin: 6px 0; }
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What does the Etsy Return Policy Generator do?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You pick what you sell and where you ship, and it writes a return policy you can paste into Shop Manager → Settings → Policies."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which kinds of listings does it cover?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Handmade ready-to-ship items, made-to-order or print-on-demand items, and digital downloads. Pick one or several and each gets its own block."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What return window does it use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Handmade items get 14 days from delivery. Made-to-order and print-on-demand items are covered for damage or production errors within 30 days of delivery. Digital downloads are covered for 7 days after purchase if the file is missing or won't open."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it handle international orders?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. If you ship outside the United States it adds a note that customs fees and import duties are the buyer's responsibility."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is this legal advice?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It is a general template. Check it against the consumer rules where you sell before you publish."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I edit the text?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Copy it to the clipboard and change anything you like in Etsy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is my data saved anywhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Everything runs in your browser; nothing is sent or stored."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <main>
@@ -77,6 +147,26 @@
     <p>Handmade items get a 14-day return window; made-to-order and print-on-demand items are covered for damage and production errors; digital downloads are covered if the file is missing or won't open.</p>
     <p>Shipping outside the United States adds a customs and import duties note, so buyers know those fees are theirs.</p>
     <p>It is a general template, not legal advice: check it against the consumer rules where you sell before you publish.</p>
+  </section>
+
+  <section class="caja otras">
+    <h2>More free Etsy tools</h2>
+    <ul>
+      <li><a href="https://robertomellado1919.github.io/etsy-profit-calculator/">Etsy Fee &amp; Profit Calculator</a>: see what you keep from each sale after Etsy and Printify costs.</li>
+      <li><a href="https://robertomellado1919.github.io/etsy-listing-checker/">Etsy Listing Checker</a>: check a title, tags and description against Etsy&#x27;s limits.</li>
+      <li><a href="https://robertomellado1919.github.io/etsy-coupon-calculator/">Etsy Coupon &amp; Sale Calculator</a>: find the biggest discount you can run without losing money.</li>
+    </ul>
+  </section>
+
+  <section class="caja faq">
+    <h2>FAQ</h2>
+    <details><summary>What does the Etsy Return Policy Generator do?</summary><p>You pick what you sell and where you ship, and it writes a return policy you can paste into Shop Manager → Settings → Policies.</p></details>
+    <details><summary>Which kinds of listings does it cover?</summary><p>Handmade ready-to-ship items, made-to-order or print-on-demand items, and digital downloads. Pick one or several and each gets its own block.</p></details>
+    <details><summary>What return window does it use?</summary><p>Handmade items get 14 days from delivery. Made-to-order and print-on-demand items are covered for damage or production errors within 30 days of delivery. Digital downloads are covered for 7 days after purchase if the file is missing or won&#x27;t open.</p></details>
+    <details><summary>Does it handle international orders?</summary><p>Yes. If you ship outside the United States it adds a note that customs fees and import duties are the buyer&#x27;s responsibility.</p></details>
+    <details><summary>Is this legal advice?</summary><p>No. It is a general template. Check it against the consumer rules where you sell before you publish.</p></details>
+    <details><summary>Can I edit the text?</summary><p>Yes. Copy it to the clipboard and change anything you like in Etsy.</p></details>
+    <details><summary>Is my data saved anywhere?</summary><p>No. Everything runs in your browser; nothing is sent or stored.</p></details>
   </section>
 
   <section class="caja">
